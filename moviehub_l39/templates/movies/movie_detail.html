@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }} — MovieHub</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="{% url 'movie-list' %}">MovieHub</a>
+</div>
+
+<div class="container">
+
+    <h1>{{ movie.title }}</h1>
+    <p>Genre: {{ movie.genre }}</p>
+    <p>Price: ${{ movie.rental_price }}</p>
+    <p>{% if movie.is_available %}Available{% else %}Unavailable{% endif %}</p>
+    <p>Owner: {{ movie.owner }}</p>
+
+    <h3>Posters</h3>
+    <div class="posters">
+        {% for poster in movie.posters.all %}
+            <img src="{{ poster.image.url }}" alt="{{ poster.caption }}" width="160">
+        {% empty %}
+            <p>No posters uploaded.</p>
+        {% endfor %}
+    </div>
+
+    {% if user.is_superuser %}
+        <a href="{% url 'admin_update_movie' movie.pk %}">Edit (admin)</a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit {{ movie.title }} — MovieHub</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="{% url 'movie-list' %}">MovieHub</a>
+</div>
+
+<div class="container">
+    <h1>Edit movie (admin only)</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="_method" value="PUT">
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
